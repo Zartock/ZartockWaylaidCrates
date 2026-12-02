@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Zartock Waylaid Crates
+## Notes: Packs Waylaid Crates with one key press each and hands in every Sealed Crate you carry in one go. /zwc and /zwc pack to toggle.
+## Version: 0.2.0
+## SavedVariables: ZartockWaylaidCratesDB
+
+Packing.lua
+Core.lua

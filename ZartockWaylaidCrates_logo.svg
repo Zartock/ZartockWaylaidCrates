@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- Wobbles every edge a little, so lines look inked by hand -->
+    <filter id="handDrawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Paper/paint grain laid over the whole icon -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0 0 0 -0.25"/>
+    </filter>
+    <filter id="blotches" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.4  1.6 0 0 0 -0.75"/>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+
+    <clipPath id="inFrame">
+      <rect x="36" y="36" width="440" height="440"/>
+    </clipPath>
+  </defs>
+
+  <!-- Frame: flat tones, worn rather than polished -->
+  <rect width="512" height="512" fill="#120a06"/>
+  <rect x="7" y="7" width="498" height="498" fill="#9c7430"/>
+  <path d="M7 7 H505 L476 36 H36 V476 L7 505 Z" fill="#d2a850"/>
+  <path d="M505 505 H7 L36 476 H476 V36 L505 7 Z" fill="#5f4217"/>
+  <path d="M14 14 H300 M14 14 V210" stroke="#f0d68c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- nicks and scratches -->
+  <g stroke="#3a260c" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M118 12 l9 14"/>
+    <path d="M371 17 l-5 11 M379 15 l-3 8"/>
+    <path d="M17 322 l12 6"/>
+    <path d="M489 152 l-9 9"/>
+    <path d="M214 487 l7 10 M226 489 l3 6"/>
+    <path d="M492 402 l-10 4"/>
+  </g>
+  <rect x="32" y="32" width="448" height="448" fill="#120a06"/>
+
+  <!-- Backdrop: flat colour with a few loose brush strokes -->
+  <rect x="36" y="36" width="440" height="440" fill="#17200f"/>
+  <g clip-path="url(#inFrame)">
+    <g filter="url(#handDrawn)">
+      <path d="M36 360 C120 318 190 372 262 344 C340 314 410 352 476 322 V476 H36 Z" fill="#243318"/>
+      <path d="M36 420 C110 396 200 438 290 410 C370 386 430 420 476 402 V476 H36 Z" fill="#34461f"/>
+      <path d="M60 300 C100 290 130 296 168 286" stroke="#1f2b14" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M352 268 C392 262 420 270 456 258" stroke="#1f2b14" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M70 92 C120 80 150 90 196 76" stroke="#0e1409" stroke-width="12" fill="none" stroke-linecap="round"/>
+    </g>
+    <rect x="36" y="36" width="440" height="440" filter="url(#blotches)" opacity="0.18"/>
+
+    <g filter="url(#handDrawn)" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Glow of the quest mark -->
+      <ellipse cx="256" cy="150" rx="92" ry="96" fill="#f4c23a" opacity="0.45" filter="url(#softGlow)"/>
+
+      <!-- Question mark -->
+      <g fill="none">
+        <path d="M206 126 C204 78 240 62 262 64 C300 66 316 96 308 124 C300 150 262 156 258 196" stroke="#120a06" stroke-width="56"/>
+        <path d="M206 126 C204 78 240 62 262 64 C300 66 316 96 308 124 C300 150 262 156 258 196" stroke="#f2c230" stroke-width="36"/>
+        <path d="M214 104 C220 82 238 74 256 74" stroke="#fff0a8" stroke-width="9"/>
+      </g>
+      <circle cx="258" cy="236" r="26" fill="#f2c230" stroke="#120a06" stroke-width="10"/>
+      <path d="M248 228 l8 -6" stroke="#fff0a8" stroke-width="6" fill="none"/>
+
+      <!-- Crate, tipped a hair off true -->
+      <g transform="rotate(-3 256 370)" stroke="#120a06">
+        <rect x="124" y="282" width="264" height="168" fill="#8a5a2c" stroke-width="10"/>
+        <!-- planks -->
+        <path d="M129 338 H383 M129 394 H383" stroke-width="6" fill="none"/>
+        <path d="M129 287 H383 V300 H129 Z M129 343 H383 V354 H129 Z M129 399 H383 V410 H129 Z" fill="#b07a40" stroke="none"/>
+        <path d="M170 312 l20 2 M300 372 l26 -1 M210 428 l18 1" stroke="#5f3a18" stroke-width="4" fill="none"/>
+        <!-- cross brace -->
+        <path d="M134 292 L378 440 M378 292 L134 440" stroke="#5f3a18" stroke-width="18" fill="none"/>
+        <path d="M134 292 L378 440 M378 292 L134 440" stroke="#120a06" stroke-width="4" fill="none" opacity="0.6"/>
+        <!-- metal corners -->
+        <g fill="#646a72" stroke-width="5">
+          <path d="M124 282 h40 v14 h-26 v26 h-14 z"/>
+          <path d="M388 282 h-40 v14 h26 v26 h14 z"/>
+          <path d="M124 450 h40 v-14 h-26 v-26 h-14 z"/>
+          <path d="M388 450 h-40 v-14 h26 v-26 h14 z"/>
+        </g>
+        <rect x="124" y="282" width="264" height="168" fill="none" stroke-width="10"/>
+
+        <!-- wax seal -->
+        <path d="M256 330 C284 328 300 346 300 368 C302 392 284 408 258 408 C230 410 212 392 212 370 C210 346 228 330 256 330 Z" fill="#a3201e" stroke-width="8"/>
+        <path d="M232 400 l-10 26 l18 -8 l8 16 l6 -26" fill="#a3201e" stroke-width="6"/>
+        <circle cx="256" cy="369" r="20" fill="none" stroke="#6b1210" stroke-width="5"/>
+        <path d="M228 352 C234 342 244 338 254 338" stroke="#e86a5a" stroke-width="6" fill="none"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Grain over everything -->
+  <rect width="512" height="512" filter="url(#grain)" opacity="0.22"/>
+</svg>
